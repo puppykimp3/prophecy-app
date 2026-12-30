@@ -1,5 +1,5 @@
 // 인터넷이 없어도 열린다. 새 버전이 있으면 다음에 열 때 바뀐다.
-const V='prophecy-4253b5c9f8',FONTS='prophecy-fonts',FILES=["./","app.69b313549a.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const V='prophecy-3f96eaa6b2',FONTS='prophecy-fonts',FILES=["./","app.847879f57e.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('prophecy-')&&k!==V&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const q=e.request,u=new URL(q.url);if(q.method!=='GET')return;
