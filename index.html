@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>예언</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="예언"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;word-break:keep-all;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}html:lang(ja),html:lang(zh){word-break:normal}:focus-visible{outline:2px solid #fff;outline-offset:2px}input::-webkit-date-and-time-value{text-align:left}
+#root{position:fixed;inset:0;display:flex;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#add{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;color:#fff;background:#000;font-family:'IBM Plex Sans KR',sans-serif;text-align:center}
+#add img{width:84px;height:84px;border-radius:19px}#add h1{margin:24px 0 0;font-size:22px;font-weight:500}#add ol{margin:20px 0 0;padding:0;list-style:none;font-size:16px;line-height:2}#add p{margin:20px 0 0;max-width:300px;font-size:14px;line-height:1.6;color:#a5a5ac}#add button{appearance:none;margin-top:28px;padding:12px;border:0;background:none;color:#a5a5ac;font:inherit;font-size:14px;text-decoration:underline}</style>
+</head><body><div id="root"></div>
+<script>(function(){
+var W={ko:['홈 화면에 추가해 주세요',['1. 공유 버튼을 누릅니다','2. 홈 화면에 추가를 누릅니다','3. 홈 화면의 예언을 엽니다'],['1. 브라우저 메뉴를 엽니다','2. 홈 화면에 추가를 누릅니다','3. 홈 화면의 예언을 엽니다'],'여기에 적은 예언은 홈 화면의 앱으로 옮겨지지 않을 수 있습니다.','브라우저에서 둘러보기'],
+en:['Add to your Home Screen',['1. Tap the Share button','2. Tap Add to Home Screen','3. Open it from the Home Screen'],['1. Open the browser menu','2. Tap Add to Home screen','3. Open it from the Home screen'],'Prophecies written here may not carry over to the Home Screen app.','Look around in the browser'],
+ja:['ホーム画面に追加してください',['1. 共有ボタンを押します','2. ホーム画面に追加を押します','3. ホーム画面から開きます'],['1. ブラウザのメニューを開きます','2. ホーム画面に追加を押します','3. ホーム画面から開きます'],'ここに書いた予言はホーム画面のアプリに移らないことがあります。','ブラウザで見る'],
+zh:['请添加到主屏幕',['1. 点按分享按钮','2. 点按添加到主屏幕','3. 从主屏幕打开'],['1. 打开浏览器菜单','2. 点按添加到主屏幕','3. 从主屏幕打开'],'在这里写的预言可能不会转到主屏幕应用。','在浏览器中看看'],
+es:['Añádela a la pantalla de inicio',['1. Toca el botón Compartir','2. Toca Añadir a pantalla de inicio','3. Ábrela desde la pantalla de inicio'],['1. Abre el menú del navegador','2. Toca Añadir a pantalla de inicio','3. Ábrela desde la pantalla de inicio'],'Lo que escribas aquí puede no pasar a la app de inicio.','Ver en el navegador']},L;
+(navigator.languages||[navigator.language]).some(function(l){return W[L=l.slice(0,2).toLowerCase()]})||(L='en');document.documentElement.lang=L;
+function start(){var s=document.createElement('script');s.src='app.69b313549a.js';document.body.appendChild(s)}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
+// 자판이 닫힌 뒤 화면이 밀린 채 남지 않게 한다.
+addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))scrollTo(0,0)},60)});
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),phone=ios||/Android/.test(navigator.userAgent),app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+if(app||!phone)return start();
+var t=W[L],d=document.createElement('div');d.id='add';d.innerHTML='<img alt="" src="icon-180.png"><h1>'+t[0]+'</h1><ol><li>'+t[ios?1:2].join('</li><li>')+'</li></ol><p>'+t[3]+'</p><button type="button">'+t[4]+'</button>';document.body.appendChild(d);
+d.querySelector('button').onclick=function(){d.remove();start()}})()</script>
+</body></html>
