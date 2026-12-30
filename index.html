@@ -5,7 +5,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none;word-break:keep-all;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}html:lang(ja),html:lang(zh){word-break:normal}:focus-visible{outline:2px solid #fff;outline-offset:2px}input::-webkit-date-and-time-value{text-align:left}
-#root{position:absolute;top:0;left:0;right:0;height:100%;display:flex;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + var(--veil,0px)) env(safe-area-inset-right) max(0px,env(safe-area-inset-bottom) - 14px) env(safe-area-inset-left)}
+#root{position:absolute;top:0;left:0;right:0;height:100%;display:flex;box-sizing:border-box;padding:calc(env(safe-area-inset-top) + var(--veil,0px)) env(safe-area-inset-right) max(0px,env(safe-area-inset-bottom) - 30px) env(safe-area-inset-left)}
 #add{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;color:#fff;background:#000;font-family:'IBM Plex Sans KR',sans-serif;text-align:center}
 #add img{width:84px;height:84px;border-radius:19px}#add h1{margin:24px 0 0;font-size:22px;font-weight:500}#add ol{margin:20px 0 0;padding:0;list-style:none;font-size:16px;line-height:2}#add p{margin:20px 0 0;max-width:300px;font-size:14px;line-height:1.6;color:#a5a5ac}#add button{appearance:none;margin-top:28px;padding:12px;border:0;background:none;color:#a5a5ac;font:inherit;font-size:14px;text-decoration:underline}</style>
 </head><body><div id="root"></div>
@@ -26,9 +26,9 @@ if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catc
 // 자판이 닫힌 뒤 화면이 밀린 채 남지 않게 한다.
 addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!/INPUT|TEXTAREA/.test(a.tagName))scrollTo(0,0)},60)});
 var ios=/iPhone|iPad|iPod/.test(navigator.userAgent),phone=ios||/Android/.test(navigator.userAgent),app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
-// 아이폰은 홈 화면에서 연 앱에 상태 표시줄만큼 짧은 높이를 알려준다. 실제 화면 높이로 채운다.
+// 아이폰은 홈 화면에서 연 앱의 100%를 상태 표시줄만큼 짧게 잡는다. innerHeight는 짧을 때도 맞을 때도 있으므로 늘 실제 화면 높이로 채운다.
 // 상태 표시줄 아래 30쯤까지는 아이폰이 흐리게 덮으므로 글자를 그만큼 내린다.
-if(ios&&app){document.documentElement.style.setProperty('--veil','16px');var fit=function(){var g=screen.height-innerHeight,h=innerWidth===screen.width&&g>0&&g<=100?screen.height+'px':'100%';document.documentElement.style.height=document.body.style.height=document.getElementById('root').style.height=h};fit();addEventListener('resize',fit);addEventListener('pageshow',fit)}
+if(ios&&app){document.documentElement.style.setProperty('--veil','16px');var fit=function(){var g=screen.height-innerHeight,h=innerWidth===screen.width&&g>=0&&g<=100?screen.height+'px':'100%';document.documentElement.style.height=document.body.style.height=document.getElementById('root').style.height=h};fit();addEventListener('resize',fit);addEventListener('pageshow',fit)}
 if(app||!phone)return start();
 var t=W[L],d=document.createElement('div');d.id='add';d.innerHTML='<img alt="" src="icon-180.png"><h1>'+t[0]+'</h1><ol><li>'+t[ios?1:2].join('</li><li>')+'</li></ol><p>'+t[3]+'</p><button type="button">'+t[4]+'</button>';document.body.appendChild(d);
 d.querySelector('button').onclick=function(){d.remove();start()}})()</script>
