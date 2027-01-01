@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "예언 · 집중 시간",
+  "version": "1.0.0",
+  "permissions": [
+    "alarms",
+    "storage",
+    "declarativeNetRequest",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "action": {
+    "default_popup": "panel.html"
+  }
+}
