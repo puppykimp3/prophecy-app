@@ -1,5 +1,5 @@
 // 인터넷이 없어도 열린다. 새 버전이 있으면 다음에 열 때 바뀐다.
-const V='prophecy-c867b041eb',FONTS='prophecy-fonts',FILES=["./","app.3b62bb4dc5.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
+const V='prophecy-3f032ec10e',FONTS='prophecy-fonts',FILES=["./","app.b3d30596a1.js","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('prophecy-')&&k!==V&&k!==FONTS).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // 닫혀 있을 때의 알림. 누르면 앱이 열린다.
